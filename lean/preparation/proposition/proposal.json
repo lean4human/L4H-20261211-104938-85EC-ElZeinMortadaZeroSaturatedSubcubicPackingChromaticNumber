@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Every finite simple undirected graph $G$ of maximum degree at most $3$",
+      "id": "finite-simple-undirected-graphs",
+      "lean_fragment": "∀ (V : Type) [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "of maximum degree at most $3$ in which no two degree-three vertices are adjacent",
+      "id": "subcubic-degree-bound",
+      "lean_fragment": "(∀ v : V, G.degree v ≤ 3) →\n    (∀ u v : V,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Zero saturation means that every vertex of degree $3$ has zero neighbors of degree $3$.",
+      "id": "zero-saturation",
+      "lean_fragment": "(∀ u v : V, G.Adj u v → G.degree u = 3 → G.degree v ≠ 3) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every degree-three vertex lies on a cycle of length $3$ or $4$",
+      "id": "short-local-cycles",
+      "lean_fragment": "(∀ v : V, G.degree v = 3 →\n      (∃ a b : V, v ≠ a ∧ v ≠ b ∧ a ≠ b ∧\n        G.Adj v a ∧ G.Adj a b ∧ G.Adj b v) ∨\n      (∃ a b c : V, v ≠ a ∧ v ≠ b ∧ v ≠ c ∧ a ≠ b ∧ a ≠ c ∧ b ≠ c ∧\n        G.Adj v a ∧ G.Adj a b ∧ G.Adj b c ∧ G.Adj c v)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "has packing chromatic number $\\chi_\\rho(G)\\le 4$.",
+      "id": "packing-colors-and-upper-bound",
+      "lean_fragment": "∃ color : V → Fin 4, ∀ u v : V, u ≠ v → color u = color v →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that any two distinct vertices $u,v$ of the same color $i$ satisfy $\\operatorname{dist}_G(u,v)>i$. A color may go unused, and vertices in different components are at infinite distance.",
+      "id": "strict-extended-distance",
+      "lean_fragment": "∀ u v : V, u ≠ v → color u = color v →\n      if color u = 0 then (1 : ℕ∞) < G.edist u v\n      else if color u = 1 then (2 : ℕ∞) < G.edist u v\n      else if color u = 2 then (3 : ℕ∞) < G.edist u v\n      else (4 : ℕ∞) < G.edist u v",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1b145403330e00ad4083867a9465dba3b33d9e7d",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement makes the hypotheses vertexwise and expresses the conclusion as a packing coloring with the four usual distinct distance thresholds. It includes disconnected graphs and allows unused colors.",
+      "credit": "Ayman El Zein and Maidoun Mortada jointly proposed Conjecture One in Section Five of the first version of their March 2026 preprint. The same authors proved the bound of six in Corollary One.",
+      "motivation": "The authors proved that six colors suffice for the same class of graphs. The conjecture asks whether zero saturation and the short-cycle condition allow the bound to be lowered to four.",
+      "statement": "Every finite simple undirected graph $G$ of maximum degree at most $3$ in which no two degree-three vertices are adjacent and every degree-three vertex lies on a cycle of length $3$ or $4$ has packing chromatic number $\\chi_\\rho(G)\\le 4$.",
+      "title": "Packing chromatic number of zero-saturated subcubic graphs with short local cycles"
+    },
+    "zh": {
+      "contribution": "形式化把结构限制逐顶点表达，并用普通填充染色的四个递增距离阈值表述结论。它允许图不连通，也允许有颜色未使用。",
+      "credit": "猜想由 Ayman El Zein 与 Maidoun Mortada 共同提出，见二〇二六年三月预印本第一版第五节猜想一。两位作者在推论一中证明的上界为六。",
+      "motivation": "原作者证明了同一类图的填充色数至多六。猜想询问零饱和与短环这两个条件是否足以把该上界降到四。",
+      "statement": "设 $G$ 是有限简单无向图，最大度至多为 $3$，任意两个三度顶点均不相邻，且每个三度顶点都位于一个长度为 $3$ 或 $4$ 的环上。则 $G$ 的填充色数满足 $\\chi_\\rho(G)\\le 4$。",
+      "title": "局部围长至多四的零饱和次三次图的填充色数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-104938-85EC-ElZeinMortadaZeroSaturatedSubcubicPackingChromaticNumber",
+  "review_scope": {
+    "boundary_cases": "The conditions on degree-three vertices are vacuous when every vertex has smaller degree, as in the base case on page six. The formalization admits isolated vertices, the empty graph, and disconnected graphs, with infinite distance between components.",
+    "correspondence": {
+      "conclusion": "There exists a coloring with up to four ordinary packing colors. Distinct vertices of the same color have graph distance strictly greater than the corresponding threshold from one through four.",
+      "correspondence": "The Lean domain models each finite simple undirected graph. Degree tests and explicit cycle witnesses implement the structural hypotheses. The four Lean labels start at zero and represent the thresholds one through four, checked against extended graph distance.",
+      "definitions": "The paper specifies finite simple undirected graphs, subcubic degree at most three, zero degree-three neighbors at each degree-three vertex, and local girth as the length of a shortest cycle through the vertex. Same-color distinct vertices must have distance strictly greater than that color’s threshold.",
+      "hypotheses": "The degree bound, zero-saturation condition, and condition that each degree-three vertex lies on a triangle or a cycle of length four are the three premises of the implication.",
+      "reviewer": "site-review-_cfkCq79Bwn2yzLHTKOnl3-lGqAyXQXmeZsOSjk0LEE",
+      "scope": "This is the positive assertion in the numbered conjecture on page twenty-three. The table on page four treats the equality-at-four case. The proven upper bound of six and the refutation of Conjecture Three have their own statements.",
+      "source_statement": "The first version of the El Zein and Mortada preprint states Conjecture One on page twenty-three. It asserts a packing chromatic bound of four for every zero-saturated subcubic graph whose degree-three vertices have local girth at most four."
+    },
+    "dependencies": "The frozen target imports Mathlib for finite simple graphs, degrees, finite color labels and extended distance. Its elaboration and proof validation are handled by the service and repository CI.",
+    "domains": "The vertex type ranges over arbitrary finite types with decidable equality. SimpleGraph gives symmetric loop-free adjacency, and decidable adjacency permits computing degrees throughout this domain.",
+    "nonvacuity": "A triangle with a pendant leaf satisfies the hypotheses and has a degree-three vertex of local girth three. A cycle of length four with a pendant leaf satisfies them with a degree-three vertex of local girth four.",
+    "preparer": "site-publication-1b145403330e00ad4083867a9465dba3b33d9e7d",
+    "reviewer": "site-review-_cfkCq79Bwn2yzLHTKOnl3-lGqAyXQXmeZsOSjk0LEE",
+    "source_sha256": "67b3b8238abbf30013a7a1d8a35754159ba2476a48c7e021938d517159e11337",
+    "target_digest": "5640fcc16681334e8853376c72a955a164c477440c1e4ffcc1a0a69dc08784ff"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ayman El Zein",
+      "Maidoun Mortada"
+    ],
+    "locator": "Version one, Section Five, Conjecture One, printed page twenty-three.",
+    "path": "README.md",
+    "prior_credit": "Ayman El Zein and Maidoun Mortada jointly proposed the conjecture in their March 2026 preprint.",
+    "revision": "1b145403330e00ad4083867a9465dba3b33d9e7d",
+    "sha256": "67b3b8238abbf30013a7a1d8a35754159ba2476a48c7e021938d517159e11337"
+  },
+  "source_digest": "67b3b8238abbf30013a7a1d8a35754159ba2476a48c7e021938d517159e11337",
+  "sources": {
+    "README.md": {
+      "sha256": "67b3b8238abbf30013a7a1d8a35754159ba2476a48c7e021938d517159e11337"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj],\n    (∀ v : V, G.degree v ≤ 3) →\n    (∀ u v : V, G.Adj u v → G.degree u = 3 → G.degree v ≠ 3) →\n    (∀ v : V, G.degree v = 3 →\n      (∃ a b : V, v ≠ a ∧ v ≠ b ∧ a ≠ b ∧\n        G.Adj v a ∧ G.Adj a b ∧ G.Adj b v) ∨\n      (∃ a b c : V, v ≠ a ∧ v ≠ b ∧ v ≠ c ∧ a ≠ b ∧ a ≠ c ∧ b ≠ c ∧\n        G.Adj v a ∧ G.Adj a b ∧ G.Adj b c ∧ G.Adj c v)) →\n    ∃ color : V → Fin 4, ∀ u v : V, u ≠ v → color u = color v →\n      if color u = 0 then (1 : ℕ∞) < G.edist u v\n      else if color u = 1 then (2 : ℕ∞) < G.edist u v\n      else if color u = 2 then (3 : ℕ∞) < G.edist u v\n      else (4 : ℕ∞) < G.edist u v\n",
+    "state": "preparing",
+    "target_digest": "5640fcc16681334e8853376c72a955a164c477440c1e4ffcc1a0a69dc08784ff"
+  },
+  "target_id": "proposition"
+}

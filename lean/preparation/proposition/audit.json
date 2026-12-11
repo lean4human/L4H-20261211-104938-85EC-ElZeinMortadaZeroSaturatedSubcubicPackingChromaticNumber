@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The vertex type may be empty, and the graph may have any number of connected components.",
+      "clause": "finite-simple-undirected-graphs",
+      "conclusion": "The conclusion requires a coloring on the whole vertex type of each graph satisfying the structural hypotheses.",
+      "definitions": "Fintype makes the vertex set finite. SimpleGraph represents undirected edges by symmetric adjacency and excludes loops and parallel edges.",
+      "dependencies": "The domain uses Mathlib SimpleGraph together with ordinary finite type and decidability instances.",
+      "hypotheses": "Decidable equality and adjacency supply operations for finite graphs and are available throughout the intended graph domain.",
+      "nonvacuity": "A graph consisting of a single edge lies in the domain and satisfies the degree bound and both degree-three conditions.",
+      "quantifiers": "The claim ranges over all finite vertex types and all simple graphs on those types. The eventual coloring can depend on the graph.",
+      "scope_and_credit": "The graph domain follows the opening sentence of Section One on page two of the El Zein and Mortada preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Vertices of degree exactly three are admitted and subject to the next two hypotheses. The degree test is vacuous on the empty graph.",
+      "clause": "subcubic-degree-bound",
+      "conclusion": "The degree bound is an antecedent of the coloring implication, outside of which the conjecture imposes no coloring requirement.",
+      "definitions": "Maximum degree at most three means every vertex has at most three distinct neighbors.",
+      "dependencies": "Mathlib degree on a finite simple graph counts distinct adjacent vertices and gives the intended graph-theoretic degree.",
+      "hypotheses": "The inclusive bound permits all degrees from zero through three.",
+      "nonvacuity": "A triangle with a pendant leaf attains degree three and also meets the saturation and local-cycle hypotheses.",
+      "quantifiers": "The degree inequality is tested for every vertex in the universally quantified graph.",
+      "scope_and_credit": "Page two defines subcubic by the inclusive maximum-degree bound invoked in Conjecture One on page twenty-three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Leaf neighbors are allowed. The subsequent paraphrase on page two about degree-two neighbors requires an extra minimum-degree condition to give an equivalence.",
+      "clause": "zero-saturation",
+      "conclusion": "Together with the degree and local-cycle conditions, this edge restriction defines the domain of the packing bound.",
+      "definitions": "The abstract and the primary definition on page two count degree-three neighbors. At saturation zero this count is zero for each degree-three vertex.",
+      "dependencies": "Finite graph degree and adjacency suffice to express the zero-count condition.",
+      "hypotheses": "Symmetric adjacency makes the ordered-pair test equivalent to forbidding an edge between two degree-three vertices.",
+      "nonvacuity": "The unique degree-three vertex of a triangle with a pendant leaf has two degree-two neighbors and one leaf, and hence zero degree-three neighbors.",
+      "quantifiers": "Every ordered pair of vertices is checked. An edge from a degree-three first endpoint excludes degree three for its second endpoint.",
+      "scope_and_credit": "The quantified definition by El Zein and Mortada on pages one and two determines the meaning of zero saturation in Conjecture One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The test is vacuous if there are no degree-three vertices, as in the base case on page six. A degree-three vertex outside all cycles fails the test.",
+      "clause": "short-local-cycles",
+      "conclusion": "Either cycle length permits the graph to enter the coloring assertion. The upper bound permits instances in which all relevant local girths are strictly smaller than four.",
+      "definitions": "Page three gives the maximum of the local girths of degree-three vertices. The local girth of a vertex is the minimum length of a containing cycle, with infinity as the value in the absence of cycles.",
+      "dependencies": "The Lean witnesses require only adjacency and pairwise distinctness. An ordinary cycle may have a chord.",
+      "hypotheses": "The pairwise inequalities and adjacency along a closed sequence of vertices give exactly the triangle or four-cycle witnesses.",
+      "nonvacuity": "Attaching one leaf to a triangle or a four-cycle gives admissible cases exhibiting each allowed local girth.",
+      "quantifiers": "For each degree-three vertex, one of the two types of cycle must exist through that vertex. The witnesses are chosen separately for each vertex.",
+      "scope_and_credit": "The displayed maximum on page three and the inequality in Conjecture One fix the inclusive scope. The table on page four lists the restricted equality case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coloring function may omit some labels. The empty graph has an empty coloring with no pairs to check.",
+      "clause": "packing-colors-and-upper-bound",
+      "conclusion": "Four labels with their ordinary thresholds express the upper bound of four. Any shorter palette embeds with the same thresholds and leaves the other labels unused.",
+      "definitions": "Page two defines the packing chromatic number as the least length of a packing palette with thresholds increasing successively from one.",
+      "dependencies": "Fin supplies precisely four labels whose thresholds are provided by the following conditional branches of the same definition.",
+      "hypotheses": "The existential coloring follows all three structural premises in the chained implications.",
+      "nonvacuity": "The palette specifies four distinct thresholds. Adjacent vertices cannot share even the color with the smallest threshold.",
+      "quantifiers": "The conclusion chooses one vertex coloring for each graph satisfying the hypotheses. The same function determines the colors for all pairs of vertices.",
+      "scope_and_credit": "Conjecture One proposes the bound of four. Corollary One by the same authors proves the bound of six for the same class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A distance equal to the threshold fails that color test. Infinite distance meets every finite threshold.",
+      "clause": "strict-extended-distance",
+      "conclusion": "Each threshold must be strictly less than the distance. Lean labels zero, one, two and three correspond respectively to thresholds one, two, three and four.",
+      "definitions": "The extended graph distance is the shortest path length between reachable vertices and is infinite between different components.",
+      "dependencies": "Mathlib extended distance and the order on extended natural numbers cover both shortest-path distance and infinite distance.",
+      "hypotheses": "The local antecedents are distinctness and equality of colors. The condition is automatic on pairs of different colors.",
+      "nonvacuity": "The endpoints of a single edge have distance one and cannot share any of the four colors.",
+      "quantifiers": "For every pair of distinct vertices, equality of their assigned colors implies the distance restriction for that common color.",
+      "scope_and_credit": "The strict inequality and distinctness follow the packing definition on page two. The ordinary increasing thresholds implement the conclusion on page twenty-three.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "139be042af889fd31f3dc4368752756cb7c445dcff49df208d24e8a3b0f8d9bd",
+  "repository": "lean4human/L4H-20261211-104938-85EC-ElZeinMortadaZeroSaturatedSubcubicPackingChromaticNumber",
+  "reviewer_operation": "site-review-_cfkCq79Bwn2yzLHTKOnl3-lGqAyXQXmeZsOSjk0LEE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The numbered conjecture on page twenty-three includes the subcubic graph domain, zero saturation, a bound of four on the local girth of degree-three vertices, and the ordinary packing chromatic upper bound of four. The six anchors cover graph domain, degree, saturation, local cycles, palette size, and strict separation. Pages two and three supply the definitions. The induction base on page six confirms the treatment of graphs without degree-three vertices. The decoded English and Chinese publication fields and the frozen Lean target agree on the scope and direction of the conjecture.",
+  "source_digest": "67b3b8238abbf30013a7a1d8a35754159ba2476a48c7e021938d517159e11337",
+  "target_id": "proposition"
+}
