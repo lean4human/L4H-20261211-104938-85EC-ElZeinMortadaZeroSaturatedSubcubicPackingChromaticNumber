@@ -24,6 +24,30 @@
           "value": "猜想询问能否把推论一为同一类图证明的填充色数上界从六降到四。"
         }
       },
+      "review": {
+        "boundary_cases": "The conditions on degree-three vertices are vacuous when every vertex has smaller degree, as in the base case on page six. The formalization admits isolated vertices, the empty graph, and disconnected graphs, with infinite distance between components.",
+        "correspondence": {
+          "conclusion": "There exists a coloring with up to four ordinary packing colors. Distinct vertices of the same color have graph distance strictly greater than the corresponding threshold from one through four.",
+          "correspondence": "The Lean domain models each finite simple undirected graph. Degree tests and explicit cycle witnesses implement the structural hypotheses. The four Lean labels start at zero and represent the thresholds one through four, checked against extended graph distance.",
+          "definitions": "The paper specifies finite simple undirected graphs, subcubic degree at most three, zero degree-three neighbors at each degree-three vertex, and local girth as the length of a shortest cycle through the vertex. Same-color distinct vertices must have distance strictly greater than that color’s threshold.",
+          "hypotheses": "The degree bound, zero-saturation condition, and condition that each degree-three vertex lies on a triangle or a cycle of length four are the three premises of the implication.",
+          "reviewer": "site-review-_cfkCq79Bwn2yzLHTKOnl3-lGqAyXQXmeZsOSjk0LEE",
+          "scope": "This is the positive assertion in the numbered conjecture on page twenty-three. The table on page four treats the equality-at-four case. The proven upper bound of six and the refutation of Conjecture Three have their own statements.",
+          "source_statement": "The first version of the El Zein and Mortada preprint states Conjecture One on page twenty-three. It asserts a packing chromatic bound of four for every zero-saturated subcubic graph whose degree-three vertices have local girth at most four."
+        },
+        "dependencies": "The frozen target imports Mathlib for finite simple graphs, degrees, finite color labels and extended distance. Its elaboration and proof validation are handled by the service and repository CI.",
+        "domains": "The vertex type ranges over arbitrary finite types with decidable equality. SimpleGraph gives symmetric loop-free adjacency, and decidable adjacency permits computing degrees throughout this domain.",
+        "evidence": {
+          "audit_sha256": "8abe4803dd00c3212fad3a4aa03c9732027ca9c3b3273cb7334c347becbba465",
+          "owner_pull_request": 1,
+          "proposal_sha256": "139be042af889fd31f3dc4368752756cb7c445dcff49df208d24e8a3b0f8d9bd"
+        },
+        "nonvacuity": "A triangle with a pendant leaf satisfies the hypotheses and has a degree-three vertex of local girth three. A cycle of length four with a pendant leaf satisfies them with a degree-three vertex of local girth four.",
+        "preparer": "site-publication-1b145403330e00ad4083867a9465dba3b33d9e7d",
+        "reviewer": "site-review-_cfkCq79Bwn2yzLHTKOnl3-lGqAyXQXmeZsOSjk0LEE",
+        "source_sha256": "67b3b8238abbf30013a7a1d8a35754159ba2476a48c7e021938d517159e11337",
+        "target_digest": "5640fcc16681334e8853376c72a955a164c477440c1e4ffcc1a0a69dc08784ff"
+      },
       "source": {
         "authors": [
           "Ayman El Zein",
@@ -35,7 +59,7 @@
         "revision": "1b145403330e00ad4083867a9465dba3b33d9e7d",
         "sha256": "67b3b8238abbf30013a7a1d8a35754159ba2476a48c7e021938d517159e11337"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5640fcc16681334e8853376c72a955a164c477440c1e4ffcc1a0a69dc08784ff"
     }
   }
