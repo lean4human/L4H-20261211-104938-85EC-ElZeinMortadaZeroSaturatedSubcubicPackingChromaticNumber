@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-104938-85EC-ElZeinMortadaZeroSaturatedSubcubicPackingChromaticNumber",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Every finite simple undirected graph $G$ of maximum degree at most $3$ in which no two degree-three vertices are adjacent and every degree-three vertex lies on a cycle of length $3$ or $4$ has packing chromatic number $\\chi_\\rho(G)\\le 4$.",
+          "title": "Packing chromatic number of zero-saturated subcubic graphs with short local cycles",
+          "value": "The conjecture asks whether the packing chromatic bound of six proved in Corollary One can be lowered to four for the same graph class."
+        },
+        "zh": {
+          "statement": "设 $G$ 是有限简单无向图，最大度至多为 $3$，任意两个三度顶点均不相邻，且每个三度顶点都位于一个长度为 $3$ 或 $4$ 的环上。则 $G$ 的填充色数满足 $\\chi_\\rho(G)\\le 4$。",
+          "title": "局部围长至多四的零饱和次三次图的填充色数",
+          "value": "猜想询问能否把推论一为同一类图证明的填充色数上界从六降到四。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ayman El Zein",
+          "Maidoun Mortada"
+        ],
+        "locator": "Version one, Section Five, Conjecture One, printed page twenty-three.",
+        "path": "README.md",
+        "prior_credit": "Ayman El Zein and Maidoun Mortada jointly proposed the conjecture in their March 2026 preprint.",
+        "revision": "1b145403330e00ad4083867a9465dba3b33d9e7d",
+        "sha256": "67b3b8238abbf30013a7a1d8a35754159ba2476a48c7e021938d517159e11337"
+      },
+      "state": "preparing",
+      "target_digest": "5640fcc16681334e8853376c72a955a164c477440c1e4ffcc1a0a69dc08784ff"
+    }
+  }
 }
